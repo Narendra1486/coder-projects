@@ -1,210 +1,577 @@
 <!DOCTYPE html>
-<html itemscope itemtype="http://schema.org/Product">
-<head> 
-    <title>Project Title | Coder Projects</title>
-    <meta charset="utf-8">
-    <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.ico" />
-    <link href="../../shared_assets/css/project.css" media="all" rel="stylesheet" type="text/css"/>
-    <script src="../../shared_assets/js/jquery.min.js"></script>
-    <script src="../../shared_assets/js/ace-min/ace.js" type="text/javascript" charset="utf-8"></script>
-    <script src="../../shared_assets/js/project.js"></script>
-    <meta itemprop="name" content="Project Title | Coder Projects">
-    <meta itemprop="description" content="Things to make. Stuff to learn. Make fun web stuff on Raspberry Pi.">
-    <meta itemprop="image" content="http://googlecreativelab.github.io/coder-projects/assets/images/coder_projects_640.jpg">
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SARVIKA Listing Automation Engine – Pro</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --accent: #2c6cff;
+      --accent-2: #14a44d;
+      --text: #1f2a37;
+      --muted: #6b7280;
+      --border: #dbe3ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: linear-gradient(120deg, #11306d, #2c6cff);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+    header h1 { margin: 0; font-size: 1.1rem; }
+    header p { margin: .3rem 0 0; opacity: .9; font-size: .9rem; }
+    .container {
+      max-width: 1320px;
+      margin: 1rem auto 2rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr;
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+    h2 {
+      margin: 0 0 .8rem;
+      font-size: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: .5rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .7rem;
+    }
+    .field label {
+      display: block;
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: .25rem;
+      font-weight: 600;
+    }
+    select, input, textarea {
+      width: 100%;
+      padding: .65rem .7rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: .92rem;
+      background: #fff;
+    }
+    textarea { min-height: 86px; resize: vertical; }
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: .2rem;
+    }
+    .checks label {
+      font-size: .8rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: .32rem .7rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .checks input { width: auto; margin-right: .28rem; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: .9rem;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: .7rem .9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: .9rem;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--accent-2); color: #fff; }
+    .btn-light { background: #e9eef9; color: #0f2f77; }
+    .row3 { display: grid; gap: .8rem; grid-template-columns: repeat(3, 1fr); }
+    .muted { color: var(--muted); font-size: .82rem; }
+    .output textarea { min-height: 125px; }
+    .output .summary {
+      background: #f7faff;
+      border: 1px dashed #b9caf2;
+      border-radius: 10px;
+      padding: .7rem;
+      font-size: .88rem;
+      margin-bottom: .7rem;
+    }
+    .images {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .6rem;
+    }
+    .canvas-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      padding: .45rem;
+    }
+    .canvas-wrap canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+    .tiny { font-size: .72rem; color: var(--muted); margin-top: .2rem; }
+    table {
+      width: 100%; border-collapse: collapse; font-size: .82rem;
+    }
+    th, td { padding: .5rem; border-bottom: 1px solid var(--border); text-align: left; }
+    .full { grid-column: 1 / -1; }
+    @media (max-width: 1100px) {
+      .container { grid-template-columns: 1fr; }
+      .row3 { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-    <div id="project_nav">
-        <div class="project_home"><a href="../../">Coder</a></div>
-        <div class="project_info">&lt;project&gt; steps(12)</div>
-        <h1>Example Project Title</h1>
-        <a href="http://goo.gl/coder" class="what_is_coder">What's CODER?</a>
-    </div>
-    <div class="section intro">
-        <img class="feature" src="assets/images/feature_full.jpg" />
-    </div>
-    <div class="section description">
-        <div class="details">
-            <h2>Description</h2>
-            <p>This is a short introduction to your project. All the images are 640px wide, except the small ones. Make those 196px</p>
-            <p class="whofor"><strong>A great project for:</strong>
-            Who it's for, who else it's for, and keep it light, maybe funny.
-            </p>
-        </div>
-        <div class="meta">
-            <div class="difficulty">Easy</div>
-            <p><span class="name">Skills Needed:</span>
-                None! or Basic Whatever, Medium Stuff.
-            </p>
-            <p><span class="name">Skills Learned:</span>
-                Ie. Images, Type, Color, Positioning, Basic HTML, Basic CSS 
-            </p>
-            <p><span class="name">Submitted By:</span>
-                Coder Team
-            </p>
-        </div>
-        <div class="clear"></div>
-    </div>
-    <div class="section">
-        <h2>Stuff You Might Need</h2>
-        <p>Before we start you might want to get more familiar with previous Coder projects or download some companion stuff to help with this project.</p>
-        <div class="projectlink">
-            <img src="../example_project/assets/images/feature_sml.jpg" />
-            <div class="details">
-                <h3><a href="">Previous Project: Dear Diary</a></h3>
-                <p>A good introduction to Basic HTML and CSS syntax. If you’re starting from scratch this might be a better place to start.</p>
-            </div>
-            <div class="clear"></div>
-        </div>
-    </div>
-    <div class="section steps">
-        <div class="step">
-            <h2>Alright, let's get started</h2>
-            <p>As always, let’s start by making a new App in Coder. You call it whatever you want. We’ve called ours “Modern Mondrian.”</p>
-            <p><img src="assets/images/createproject.jpg" /></p>
-        </div>
-        <div class="step">
-            <h2>Step 1: Write a first step</h2>
-            <p>Talk about what this step does. Keep it brief and entertaining.</p>
-            <ul>
-                <li>A list of short instructions.</li>
-                <li>That you can follow easily.</li>
-                <li>And work together to do one thing.</li>
-            </ul>
-            <p><i>Here's some CSS:</i></p>
-            <div class="codeview">
-                <div class="data" data-type="css">
-#canvas {
-    background-color: #fff4db;
-    width: 750px;
-    height: 750px;
-    margin-left: auto;
-    margin-right: auto;
-    box-shadow: 10px 10px 1px #8d8d8d;
-}                    
-                </div>
-            </div>
-            <p><i>And here's some HTML:</i></p>
-            <div class="codeview">
-                <div class="data" data-type="html">
-&lt;div>
-    &amp;amp; This needs to be escaped carefully.
-&lt;/div>
-&lt;/script>
-                </div>
-            </div>
-            
-            <p>Point out any gotchas or key takeaways that were introduced in this step.</p>
-        </div>
-        <div class="step">
-            <h2>Step 2: Write another step!</h2>
-            <p>Talk about what this step does. Keep it brief and entertaining.</p>
-            <ul>
-                <li>A list of short instructions.</li>
-                <li>That you can follow easily.</li>
-                <li>And work together to do one thing.</li>
-            </ul>
-            <p><i>Here's some Javascript:</i></p>
-            <div class="codeview">
-                <div class="data" data-type="javascript">
-alert('whee!');
-                </div>
-            </div>
-            
-            <p>Point out any gotchas or key takeaways that were introduced in this step.</p>
-        </div>
-    
-    
-    
-    
-    </div> <!-- end all steps section -->
+  <header>
+    <h1>SARVIKA Listing Automation Engine – Pro</h1>
+    <p>Create 100-400 marketplace-ready listings with anti-duplicate logic.</p>
+  </header>
 
-
-
-    <div class="section">
-        <h2>Bonus Rounds</h2>
-        <p>Congrats on the finished project. If you’re interested in a challenge, try to do one of the excersises below.</p>
-        <div class="projectlink">
-            <img src="../example_project/assets/images/feature_sml.jpg" />
-            <div class="details">
-                <h3>Give it 100% <span class="difficulty">Easy-ish</span></h3>
-                <p>So far we’ve been dealing with pixel dimensions on everything. What happens if we change <b>height</b> and <b>width</b> to percents? Can you create a Mondrian-style image that fills the entire browser and scales to any dimension the window takes?</p>
-            </div>
-            <div class="clear"></div>
+  <main class="container">
+    <section class="card">
+      <h2>Module 1 · Input Panel</h2>
+      <div class="grid">
+        <div class="field"><label>Brand Name</label><input id="brand" value="SARVIKA" /></div>
+        <div class="field"><label>Product Type</label><input id="productType" value="Thermal Paper Roll" /></div>
+        <div class="field">
+          <label>Width</label>
+          <select id="width"><option>2 inch</option><option>3 inch</option></select>
         </div>
-        <div class="projectlink">
-            <img src="../example_project/assets/images/feature_sml.jpg" />
-            <div class="details">
-                <h3>Give it 100% <span class="difficulty">Hard</span></h3>
-                <p>So far we’ve been dealing with pixel dimensions on everything. What happens if we change <b>height</b> and <b>width</b> to percents? Can you create a Mondrian-style image that fills the entire browser and scales to any dimension the window takes?</p>
-            </div>
-            <div class="clear"></div>
+        <div class="field">
+          <label>Length</label>
+          <select id="length"><option>15 meter</option><option>25 meter</option><option>30 meter</option><option>50 meter</option></select>
         </div>
-    </div>
-
-    <div class="section projects last">
-        <h2>Coder Projects to Try Next</h2>
-        <p>Like drawing with code? There’s more than just CSS/HTML and static blocks. Try these other coder projects to make more cool things and learn more useful stuff.</p>
-
-        <!-- Starting Coder -->
-        <div class="project left">
-            <span class="projectid">&lt;project&gt;</span>
-            <img class="feature" src="../example_project/assets/images/feature_full.jpg" />
-            <div class="details">
-                <h3>Starting Coder</h3>
-                <p>You've just opened the box. Inside is a new Coder device! Learn how to connect to it and program it from your computer's web browser.</p>
-                <a href="../example_project/" target="_blank" class="button inline">Open Project</a>
-                <div class="difficulty">First-timer</div>
-            </div>
+        <div class="field">
+          <label>Pack Size</label>
+          <select id="pack"><option>10</option><option>20</option><option>50</option><option>100</option></select>
         </div>
-        <!-- end project -->
-
-        <!-- Dear Diary -->
-        <div class="project right">
-            <span class="projectid">&lt;project&gt;</span>
-            <img class="feature" src="../example_project/assets/images/feature_full.jpg" />
-            <div class="details">
-                <h3>Dear Diary</h3>
-                <p>Pour your heart out, speak your mind, and look great doing it with this project. Learn to style text, place images, and create a simple web page design that’s uniquely you.</p>
-                <a href="../example_project/" target="_blank" class="button inline">Open Project</a>
-                <div class="difficulty">Beginner</div>
-            </div>
+        <div class="field"><label>Core Size</label><input id="core" value="17 mm" /></div>
+        <div class="field">
+          <label>Platform Mode</label>
+          <select id="platform"><option>Flipkart</option><option>Amazon</option></select>
         </div>
-        <!-- end project -->
-
-
-        <div class="clear"></div>
-    </div> <!-- end next projects -->
-    <div class="footer">
-        <div class="madewith bottom"></div>
-        <div class="links">
-            <a href="http://www.google.com/intl/en/policies/" class="trackout">Privacy and Terms</a>
-            <div class="plusholder">
-                <div class="g-plusone"></div>
-            </div>
-            <script type="text/javascript">
-              (function() {
-                var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
-                po.src = 'https://apis.google.com/js/plusone.js';
-                var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
-              })();
-            </script>
+        <div class="field">
+          <label>Safe Mode</label>
+          <select id="safeMode"><option selected>ON</option><option>OFF</option></select>
         </div>
-    </div>
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+      </div>
+      <div class="field" style="margin-top:.7rem;">
+        <label>Keyword Selection</label>
+        <div class="checks" id="keywords"></div>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" id="generateOne">Generate Listing</button>
+        <button class="btn-light" id="clearAll">Reset</button>
+      </div>
 
-  ga('create', 'UA-41998892-3', 'googlecreativelab.github.io');
-  ga('send', 'pageview');
-  
-  $(document).ready( function() {
-    $('a.trackout').click(function() {
-      var destination = $(this).attr('href');      
-      ga('send', 'event', 'outbound', 'click', destination ); 
+      <h2 style="margin-top:1rem;">Module 8 · Bulk Mode (CSV)</h2>
+      <p class="muted">CSV columns: <b>Width,Length,Pack,Keyword</b>. Example: <code>2 inch,15 meter,20,POS Billing Machine</code></p>
+      <textarea id="bulkCsv" placeholder="Width,Length,Pack,Keyword&#10;2 inch,15 meter,10,POS Billing Machine"></textarea>
+      <div class="actions">
+        <button class="btn-success" id="runBulk">Generate Bulk Listings</button>
+      </div>
+    </section>
+
+    <section>
+      <article class="card output">
+        <h2>Modules 2–7 & 9 · Listing Output Panel</h2>
+        <div class="summary" id="summary">Generate a listing to see title, SKU, model, description, pricing and unique image previews.</div>
+        <div class="grid">
+          <div class="field full"><label>Title</label><textarea id="titleOut"></textarea></div>
+          <div class="field"><label>Seller SKU</label><input id="skuOut" /></div>
+          <div class="field"><label>Model Number</label><input id="modelOut" /></div>
+          <div class="field"><label>Selling Price (₹)</label><input id="priceOut" /></div>
+          <div class="field"><label>Platform Sheet Row</label><input id="platformRow" /></div>
+          <div class="field full"><label>Description</label><textarea id="descOut"></textarea></div>
+        </div>
+        <div class="actions">
+          <button class="btn-light" id="copyData">Copy Listing Data</button>
+          <button class="btn-light" id="downloadImages">Download Images</button>
+          <button class="btn-success" id="exportFlipkart">Export Flipkart Sheet</button>
+          <button class="btn-success" id="exportAmazon">Export Amazon Sheet</button>
+        </div>
+
+        <h2 style="margin-top:1rem;">Module 5 & 6 · Image Generator Engine</h2>
+        <div class="images" id="imageArea"></div>
+      </article>
+
+      <article class="card" style="margin-top:1rem;">
+        <h2>Module 10 · Dashboard</h2>
+        <div class="row3">
+          <div><b id="orders">0</b><div class="muted">Orders</div></div>
+          <div><b id="revenue">₹0</b><div class="muted">Revenue</div></div>
+          <div><b id="adSpend">₹0</b><div class="muted">Ad Spend</div></div>
+          <div><b id="profit">₹0</b><div class="muted">Profit</div></div>
+          <div><b id="conv">0%</b><div class="muted">Conversion Rate</div></div>
+          <div><b id="skuCount">0</b><div class="muted">SKUs Generated</div></div>
+        </div>
+        <div style="margin-top:.8rem; max-height:200px; overflow:auto; border:1px solid var(--border); border-radius:10px;">
+          <table>
+            <thead><tr><th>SKU</th><th>Platform</th><th>Price</th><th>Keyword</th></tr></thead>
+            <tbody id="dashboardRows"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const keywordOptions = [
+      'POS Billing Machine', 'Billing Printer', 'Receipt Printer',
+      'POS Machine', 'Retail Shops', 'Supermarket Billing'
+    ];
+    const keywordsDiv = document.getElementById('keywords');
+    keywordOptions.forEach((k, i) => {
+      const id = `kw_${i}`;
+      const label = document.createElement('label');
+      label.innerHTML = `<input type="checkbox" value="${k}" ${i < 2 ? 'checked' : ''} id="${id}">${k}`;
+      keywordsDiv.appendChild(label);
     });
-  });
-</script>
+
+    const titlePatterns = [
+      '{brand} {width} {length} {type} for {kw}',
+      '{brand} {type} {width} {length} for {kw}',
+      '{brand} {width} x {length} {type} Compatible with {kw}',
+      '{brand} {type} {length} {width} for {kw}'
+    ];
+
+    const variation = {
+      layout: ['Grid','Pyramid','Row','Angled','Hero','Flat Lay','Circular','Wall','Stack','Dense'],
+      angle: ['Front','Top','Perspective','Slight Angle'],
+      lighting: ['Soft','Bright','Premium'],
+      text: ['Top+Bottom','Side','Minimal','None'],
+      background: ['White','Light grey','Soft shadow']
+    };
+
+    const usedTitle = new Set();
+    const usedSku = new Set();
+    const usedModels = new Set();
+    const usedImageCombos = new Set();
+    const rows = [];
+
+    function selectedKeywords() {
+      return [...document.querySelectorAll('#keywords input:checked')].map(i => i.value);
+    }
+
+    function nextCatalogueNo() {
+      return String(rows.length + 1).padStart(4, '0');
+    }
+
+    function normalize(s) { return s.replace(/\s+/g, '').replace(/inch/i, 'I').replace(/meter/i, 'M'); }
+
+    function generateTitle(input) {
+      const kw = input.keyword;
+      for (let i = 0; i < 20; i++) {
+        const p = titlePatterns[i % titlePatterns.length];
+        const t = p
+          .replace('{brand}', input.brand)
+          .replace('{width}', input.width)
+          .replace('{length}', input.length)
+          .replace('{type}', input.type)
+          .replace('{kw}', kw)
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!usedTitle.has(t)) {
+          usedTitle.add(t);
+          return t;
+        }
+      }
+      return `${input.brand} ${input.width} ${input.length} ${input.type} ${Date.now()}`;
+    }
+
+    function generateSkuModel(input, catNo) {
+      const w = normalize(input.width);
+      const l = normalize(input.length);
+      let sku = `SRVFKC${catNo}-${w}${l}-P${input.pack}`;
+      let model = `SRV-${w}-${l}-P${input.pack}-C${catNo}`;
+      let counter = 1;
+      while (usedSku.has(sku) || usedModels.has(model)) {
+        counter += 1;
+        sku = `SRVFKC${catNo}-${w}${l}-P${input.pack}-${counter}`;
+        model = `SRV-${w}-${l}-P${input.pack}-C${catNo}-${counter}`;
+      }
+      usedSku.add(sku);
+      usedModels.add(model);
+      return { sku, model };
+    }
+
+    function descriptionFor(input) {
+      return `${input.brand} ${input.type} ${input.width} ${input.length} designed for ${input.keyword} use.\n\n` +
+        `Specifications:\n- Width: ${input.width}\n- Length: ${input.length}\n- Core Size: ${input.core}\n- Pack Size: ${input.pack}\n\n` +
+        `Features:\n- Smooth print clarity with strong roll winding\n- Safe storage and easy feed\n- Fast billing support for heavy checkout counters\n\n` +
+        `Compatibility:\n- POS billing terminals\n- Receipt and billing printers\n- Retail shop and supermarket counters\n\n` +
+        `Pack Details:\nContains ${input.pack} roll(s). Each roll is inspected for consistent print output.`;
+    }
+
+    function computePrice(pack) {
+      const p = Number(pack);
+      const unitCost = 12;
+      const cost = p * unitCost;
+      const fees = cost * 0.13;
+      const shipping = p < 50 ? 45 : 70;
+      const marginRate = p === 10 ? 0.28 : p === 20 ? 0.3 : p === 50 ? 0.33 : 0.31;
+      const adCost = cost * 0.12;
+      const price = (cost + fees + shipping + adCost) / (1 - marginRate);
+      return Math.ceil(price / 5) * 5;
+    }
+
+    function changedParamsCount(a, b) {
+      if (!a || !b) return 5;
+      const keys = ['layout', 'angle', 'lighting', 'text', 'background'];
+      return keys.reduce((acc, key) => acc + (a[key] !== b[key] ? 1 : 0), 0);
+    }
+
+    function pickCombo(pack, idx, previousCombo = null) {
+      const forceLayout = ({10:'Grid',20:'Pyramid',50:'Stack',100:'Dense'})[pack] || 'Hero';
+      let tries = 0;
+      while (tries < 80) {
+        tries++;
+        const combo = {
+          layout: idx === 0 ? forceLayout : variation.layout[Math.floor(Math.random() * variation.layout.length)],
+          angle: variation.angle[Math.floor(Math.random() * variation.angle.length)],
+          lighting: variation.lighting[Math.floor(Math.random() * variation.lighting.length)],
+          text: variation.text[Math.floor(Math.random() * variation.text.length)],
+          background: variation.background[Math.floor(Math.random() * variation.background.length)]
+        };
+        const key = JSON.stringify(combo);
+        const changedEnough = changedParamsCount(previousCombo, combo) >= 2;
+        if (!usedImageCombos.has(key) && changedEnough) {
+          usedImageCombos.add(key);
+          return combo;
+        }
+      }
+      return {
+        layout: forceLayout, angle: 'Front', lighting: 'Soft', text: 'None', background: 'White'
+      };
+    }
+
+    function drawImage(canvas, pack, combo, platform, main = false) {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = 600;
+      const h = canvas.height = 600;
+      const bgMap = { 'White':'#ffffff', 'Light grey':'#f2f3f5', 'Soft shadow':'#f8f8fa' };
+      ctx.fillStyle = (platform === 'Amazon' && main) ? '#ffffff' : bgMap[combo.background];
+      ctx.fillRect(0,0,w,h);
+      ctx.fillStyle = '#111';
+
+      const rollCols = Math.ceil(Math.sqrt(pack));
+      const rollRows = Math.ceil(pack / rollCols);
+      const radius = 18;
+      const gap = 10;
+      const startX = (w - (rollCols * (radius*2 + gap))) / 2;
+      const startY = (h - (rollRows * (radius*2 + gap))) / 2;
+
+      for (let i = 0; i < pack; i++) {
+        const x = startX + (i % rollCols) * (radius*2 + gap) + radius;
+        const y = startY + Math.floor(i / rollCols) * (radius*2 + gap) + radius;
+        ctx.save();
+        if (combo.angle === 'Slight Angle') ctx.translate(i%2?2:-2, i%3?1:-1);
+        if (combo.lighting === 'Premium') ctx.shadowColor = 'rgba(0,0,0,.2)', ctx.shadowBlur = 8;
+        ctx.fillStyle = '#fdfdfd';
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#9ca3af';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(x, y, 8, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (!(platform === 'Amazon' && main) && combo.text !== 'None') {
+        ctx.fillStyle = '#12357f';
+        ctx.font = 'bold 24px sans-serif';
+        if (combo.text === 'Top+Bottom') {
+          ctx.fillText(`Pack of ${pack}`, 22, 34);
+          ctx.fillText(combo.layout, 22, h - 24);
+        } else if (combo.text === 'Side') {
+          ctx.fillText(`Pack ${pack} · ${combo.layout}`, 20, h/2);
+        } else {
+          ctx.fillText(`P${pack}`, 20, 34);
+        }
+      }
+
+      if (combo.lighting === 'Bright') {
+        ctx.fillStyle = 'rgba(255,255,255,.15)';
+        ctx.fillRect(0,0,w,h);
+      }
+    }
+
+    function generateImages(input) {
+      const imageArea = document.getElementById('imageArea');
+      imageArea.innerHTML = '';
+      const canvases = [];
+      let previousCombo = null;
+      for (let i = 0; i < 4; i++) {
+        const combo = pickCombo(input.pack, i, previousCombo);
+        previousCombo = combo;
+        const wrap = document.createElement('div');
+        wrap.className = 'canvas-wrap';
+        const canvas = document.createElement('canvas');
+        drawImage(canvas, Number(input.pack), combo, input.platform, i === 0);
+        wrap.appendChild(canvas);
+        const caption = document.createElement('div');
+        caption.className = 'tiny';
+        caption.textContent = `Img ${i+1}: ${combo.layout}, ${combo.angle}, ${combo.lighting}, ${combo.text}, ${combo.background}`;
+        wrap.appendChild(caption);
+        imageArea.appendChild(wrap);
+        canvases.push(canvas);
+      }
+      return canvases;
+    }
+
+    function platformSheetRow(data, platform) {
+      if (platform === 'Flipkart') {
+        return [data.sku, data.title, data.description.replace(/\n/g, ' | '), data.price, data.model].join(',');
+      }
+      return [data.sku, data.title, data.brand, data.price, data.description.replace(/\n/g, ' | ')].join(',');
+    }
+
+    function listingFrom(input) {
+      const catNo = nextCatalogueNo();
+      const title = generateTitle(input);
+      const { sku, model } = generateSkuModel(input, catNo);
+      const description = descriptionFor(input);
+      const price = computePrice(input.pack);
+      const data = { ...input, catNo, title, sku, model, description, price };
+      data.platformRow = platformSheetRow(data, input.platform);
+      data.canvases = generateImages(input);
+      rows.push(data);
+      updateDashboard();
+      return data;
+    }
+
+    function inputData(overrides = {}) {
+      const kw = selectedKeywords();
+      return {
+        brand: document.getElementById('brand').value || 'SARVIKA',
+        type: document.getElementById('productType').value || 'Thermal Paper Roll',
+        width: document.getElementById('width').value,
+        length: document.getElementById('length').value,
+        pack: document.getElementById('pack').value,
+        core: document.getElementById('core').value || '17 mm',
+        platform: document.getElementById('platform').value,
+        safeMode: document.getElementById('safeMode').value,
+        keyword: kw[0] || 'POS Billing Machine',
+        keywords: kw,
+        ...overrides
+      };
+    }
+
+    function renderListing(data) {
+      document.getElementById('titleOut').value = data.title;
+      document.getElementById('skuOut').value = data.sku;
+      document.getElementById('modelOut').value = data.model;
+      document.getElementById('priceOut').value = data.price;
+      document.getElementById('descOut').value = data.description;
+      document.getElementById('platformRow').value = data.platformRow;
+      document.getElementById('summary').innerHTML = `Generated for <b>${data.platform}</b> · ${data.width}, ${data.length}, Pack ${data.pack}. Anti-duplicate image combinations checked.`;
+    }
+
+    function updateDashboard() {
+      const totalRevenue = rows.reduce((a, r) => a + r.price, 0);
+      const ad = Math.round(totalRevenue * 0.1);
+      const profit = Math.round(totalRevenue * 0.28);
+      document.getElementById('orders').textContent = rows.length * 3;
+      document.getElementById('revenue').textContent = `₹${totalRevenue}`;
+      document.getElementById('adSpend').textContent = `₹${ad}`;
+      document.getElementById('profit').textContent = `₹${profit}`;
+      document.getElementById('conv').textContent = rows.length ? `${(2 + Math.min(8, rows.length/20)).toFixed(1)}%` : '0%';
+      document.getElementById('skuCount').textContent = rows.length;
+      document.getElementById('dashboardRows').innerHTML = rows.slice(-8).reverse().map(r =>
+        `<tr><td>${r.sku}</td><td>${r.platform}</td><td>₹${r.price}</td><td>${r.keyword}</td></tr>`
+      ).join('');
+    }
+
+    document.getElementById('generateOne').onclick = () => renderListing(listingFrom(inputData()));
+
+    document.getElementById('runBulk').onclick = () => {
+      const text = document.getElementById('bulkCsv').value.trim();
+      if (!text) return;
+      const lines = text.split(/\r?\n/).filter(Boolean);
+      const hasHeader = lines[0].toLowerCase().includes('width');
+      const body = hasHeader ? lines.slice(1) : lines;
+      let last = null;
+      body.forEach(line => {
+        const [width, length, pack, keyword] = line.split(',').map(v => (v || '').trim());
+        if (!width || !length || !pack) return;
+        last = listingFrom(inputData({ width, length, pack, keyword: keyword || 'POS Billing Machine' }));
+      });
+      if (last) renderListing(last);
+    };
+
+    document.getElementById('copyData').onclick = async () => {
+      const text = [
+        `Title: ${document.getElementById('titleOut').value}`,
+        `SKU: ${document.getElementById('skuOut').value}`,
+        `Model: ${document.getElementById('modelOut').value}`,
+        `Price: ${document.getElementById('priceOut').value}`,
+        `Description:\n${document.getElementById('descOut').value}`
+      ].join('\n');
+      await navigator.clipboard.writeText(text);
+      alert('Listing data copied.');
+    };
+
+    document.getElementById('downloadImages').onclick = () => {
+      const canvases = [...document.querySelectorAll('#imageArea canvas')];
+      canvases.forEach((cv, i) => {
+        const a = document.createElement('a');
+        a.href = cv.toDataURL('image/png');
+        a.download = `${document.getElementById('skuOut').value || 'listing'}-img-${i+1}.png`;
+        a.click();
+      });
+    };
+
+    function exportSheet(platform) {
+      const headers = platform === 'Flipkart'
+        ? ['SellerSKU','Title','Description','Price','Model']
+        : ['SKU','Title','Brand','Price','Description'];
+      const rowsData = rows.filter(r => r.platform === platform).map(r =>
+        platform === 'Flipkart'
+          ? [r.sku, r.title, r.description.replace(/\n/g, ' '), r.price, r.model]
+          : [r.sku, r.title, r.brand, r.price, r.description.replace(/\n/g, ' ')]
+      );
+      const csv = [headers, ...rowsData].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${platform.toLowerCase()}-listings.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.getElementById('exportFlipkart').onclick = () => exportSheet('Flipkart');
+    document.getElementById('exportAmazon').onclick = () => exportSheet('Amazon');
+
+    document.getElementById('clearAll').onclick = () => location.reload();
+
+    renderListing(listingFrom(inputData()));
+  </script>
 </body>
 </html>
