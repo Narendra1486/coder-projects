@@ -261,7 +261,7 @@
     ];
 
     const variation = {
-      layout: ['Grid','Pyramid','Row','Angled','Hero','Flat Lay','Circular','Wall','Depth','Box'],
+      layout: ['Grid','Pyramid','Row','Angled','Hero','Flat Lay','Circular','Wall','Stack','Dense'],
       angle: ['Front','Top','Perspective','Slight Angle'],
       lighting: ['Soft','Bright','Premium'],
       text: ['Top+Bottom','Side','Minimal','None'],
@@ -340,8 +340,14 @@
       return Math.ceil(price / 5) * 5;
     }
 
-    function pickCombo(pack, idx) {
-      const forceLayout = ({10:'Grid',20:'Pyramid',50:'Depth',100:'Box'})[pack] || 'Hero';
+    function changedParamsCount(a, b) {
+      if (!a || !b) return 5;
+      const keys = ['layout', 'angle', 'lighting', 'text', 'background'];
+      return keys.reduce((acc, key) => acc + (a[key] !== b[key] ? 1 : 0), 0);
+    }
+
+    function pickCombo(pack, idx, previousCombo = null) {
+      const forceLayout = ({10:'Grid',20:'Pyramid',50:'Stack',100:'Dense'})[pack] || 'Hero';
       let tries = 0;
       while (tries < 80) {
         tries++;
@@ -353,7 +359,8 @@
           background: variation.background[Math.floor(Math.random() * variation.background.length)]
         };
         const key = JSON.stringify(combo);
-        if (!usedImageCombos.has(key)) {
+        const changedEnough = changedParamsCount(previousCombo, combo) >= 2;
+        if (!usedImageCombos.has(key) && changedEnough) {
           usedImageCombos.add(key);
           return combo;
         }
@@ -420,8 +427,10 @@
       const imageArea = document.getElementById('imageArea');
       imageArea.innerHTML = '';
       const canvases = [];
+      let previousCombo = null;
       for (let i = 0; i < 4; i++) {
-        const combo = pickCombo(input.pack, i);
+        const combo = pickCombo(input.pack, i, previousCombo);
+        previousCombo = combo;
         const wrap = document.createElement('div');
         wrap.className = 'canvas-wrap';
         const canvas = document.createElement('canvas');
@@ -543,7 +552,7 @@
       const headers = platform === 'Flipkart'
         ? ['SellerSKU','Title','Description','Price','Model']
         : ['SKU','Title','Brand','Price','Description'];
-      const rowsData = rows.filter(r => r.platform === platform || rows.length).map(r =>
+      const rowsData = rows.filter(r => r.platform === platform).map(r =>
         platform === 'Flipkart'
           ? [r.sku, r.title, r.description.replace(/\n/g, ' '), r.price, r.model]
           : [r.sku, r.title, r.brand, r.price, r.description.replace(/\n/g, ' ')]
